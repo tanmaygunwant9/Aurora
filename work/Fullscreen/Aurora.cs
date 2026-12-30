@@ -20,7 +20,7 @@ using Microsoft.Web.WebView2.Wpf;
 using Forms = System.Windows.Forms;
 
 [assembly: AssemblyTitle("Aurora")]
-[assembly: AssemblyVersion("5.7.1.0")]
+[assembly: AssemblyVersion("5.8.0.0")]
 namespace Prism
 {
     internal static class AuroraApp

@@ -299,6 +299,9 @@ input[type=range]:disabled { opacity:.45; cursor:default; }
     <button id="equalizerButton" aria-controls="equalizer" aria-expanded="false">EQ</button>
     <button id="expand" aria-label="Enter fullscreen" aria-pressed="false" title="Enter fullscreen (F11)"></button>
   </header>
+  <header class="playlist-nav" aria-label="Playlists navigation">
+    <button id="playlistsButton" aria-controls="library" aria-expanded="false">Playlists</button>
+  </header>
   <main id="deck">
     <div class="stack">
       <div id="tile" hidden><div id="picture"></div></div>
@@ -338,13 +341,17 @@ input[type=range]:disabled { opacity:.45; cursor:default; }
       </div>
       <div class="track-header" hidden>
         <div class="song"><h1 id="title"></h1><p id="artist"></p></div>
+        <div class="track-tools">
+        <button id="quickPlaylistButton" type="button" aria-haspopup="dialog" aria-controls="quickPlaylistDialog" hidden title="Save this song to a playlist">+ Playlist</button>
         <div class="view-switch" role="group" aria-label="Player view">
           <button id="videoMode" aria-pressed="true">Video</button><button id="lyricsMode" aria-pressed="false">Lyrics</button>
+        </div>
         </div>
       </div>
       <form>
         <label for="link">Search songs or artists</label>
-        <div class="entry"><input id="link" type="text" autocomplete="off" spellcheck="false" placeholder="Song, artist, or YouTube link" maxlength="450" autofocus><button id="searchButton">Play</button></div>
+        <div class="entry"><input id="link" type="text" autocomplete="off" spellcheck="false" placeholder="Song, artist, or YouTube link" maxlength="450" autofocus aria-autocomplete="list" aria-controls="songSuggestions" aria-expanded="false"><button id="searchButton">Play</button></div>
+        <ul id="songSuggestions" aria-label="Suggested songs" hidden></ul>
       </form>
       <div id="note" role="status" aria-live="polite"></div>
       <div class="timeline" hidden>
@@ -400,7 +407,15 @@ input[type=range]:disabled { opacity:.45; cursor:default; }
     <label class="row foot">Preview lighting<input id="preview" type="checkbox" role="switch"></label>
   </aside>
   <aside id="library" aria-labelledby="libraryTitle" hidden>
-    <div class="dlghead"><h2 id="libraryTitle">Queue</h2><button id="closeLibrary" title="Hide Queue" aria-label="Hide Queue">×</button></div>
+    <div class="dlghead"><h2 id="libraryTitle">Queue</h2><button id="closeLibrary" title="Close panel" aria-label="Close panel">&times;</button></div>
+    <section id="playlistPage" hidden>
+      <h3>My playlists</h3>
+      <form id="playlistCreate" class="library-form"><input id="playlistName" placeholder="New playlist name" maxlength="60" required aria-label="Playlist name"><button type="submit">Create</button></form>
+      <select id="playlistSelect" aria-label="Choose playlist"></select>
+      <div class="playlist-actions"><button id="playlistPlay" type="button">Play all</button><button id="playlistSaveCurrent" type="button">Add current</button><button id="playlistDelete" type="button" title="Delete selected playlist">Delete</button></div>
+      <p id="playlistStatus" role="status"></p><ul id="playlistTracks" class="link-list"></ul>
+      </section>
+    <section id="queuePage">
     <form id="queueForm" class="library-form">
       <label for="queueLink" class="sr-only">Song name, artist, or YouTube link</label>
       <input id="queueLink" placeholder="Song name or link" autocomplete="off" maxlength="450">
@@ -411,10 +426,12 @@ input[type=range]:disabled { opacity:.45; cursor:default; }
     <h3>Up Next</h3><ul id="queueItems" class="link-list"></ul>
     <div class="autoplay-card">
       <label for="relatedPlay">Related autoplay<input id="relatedPlay" type="checkbox" role="switch" aria-describedby="relatedHint" checked></label>
+      <label for="recommendationMode">Music style<select id="recommendationMode"><option value="auto">Automatic</option><option value="rap">Rap / Hip-hop</option><option value="sad">Sad</option><option value="happy">Happy</option><option value="party">Party</option><option value="romantic">Romantic</option><option value="chill">Chill</option><option value="rock">Rock</option></select></label>
       <p id="relatedHint" role="status"></p>
       <ol id="relatedList" aria-label="Upcoming related songs"></ol>
     </div>
     <h3>Recent</h3><ul id="recentItems" class="link-list"></ul>
+    </section>
   </aside>
   <aside id="equalizer" aria-labelledby="equalizerTitle" hidden>
     <div class="dlghead">
@@ -456,6 +473,19 @@ input[type=range]:disabled { opacity:.45; cursor:default; }
     </div>
   </section>
 </div>
+<dialog id="quickPlaylistDialog" aria-labelledby="quickPlaylistTitle">
+  <div class="dlghead"><h2 id="quickPlaylistTitle">Save to playlist</h2><button type="button" id="quickPlaylistClose" aria-label="Close save to playlist" title="Close">&times;</button></div>
+  <p id="quickPlaylistSong"></p>
+  <div class="quick-playlist-existing">
+    <label for="quickPlaylistSelect">Choose an existing playlist</label>
+    <div class="quick-playlist-row"><select id="quickPlaylistSelect"></select><button type="button" id="quickPlaylistAdd">Add song</button></div>
+  </div>
+  <form id="quickPlaylistCreate">
+    <label for="quickPlaylistName">Create a new playlist</label>
+    <div class="quick-playlist-row"><input id="quickPlaylistName" placeholder="Playlist name" maxlength="60" required><button type="submit" id="quickPlaylistCreateAdd">Create &amp; add</button></div>
+  </form>
+  <p id="quickPlaylistStatus" role="status" aria-live="polite"></p>
+</dialog>
 <script src="glow.js"></script>
 <script src="player.js"></script>
 <script src="extras.js"></script>

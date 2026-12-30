@@ -28,6 +28,9 @@ namespace Prism
                 case "/catalog/search":
                     if (validQuery) return () => Search(query, parameters["kind"] == "video");
                     break;
+                case "/catalog/radio":
+                    if (VideoId.IsMatch(id)) return () => Radio(id);
+                    break;
                 case "/catalog/video":
                     if (VideoId.IsMatch(id)) return () => VideoInfo(id, false);
                     break;
@@ -56,6 +59,18 @@ namespace Prism
             });
             using (var payload = new StringContent(body, Encoding.UTF8, "application/json"))
             using (var response = await Http.PostAsync("https://music.youtube.com/youtubei/v1/search?prettyPrint=false", payload))
+            {
+                response.EnsureSuccessStatusCode();
+                return await response.Content.ReadAsStringAsync();
+            }
+        }
+
+        private static async Task<string> Radio(string id)
+        {
+            var client = new { clientName = "WEB_REMIX", clientVersion = "1.20261118.01.00", hl = "en", gl = "IN" };
+            string body = new JavaScriptSerializer().Serialize(new { context = new { client }, videoId = id, playlistId = "RDAMVM" + id, isAudioOnly = true });
+            using (var payload = new StringContent(body, Encoding.UTF8, "application/json"))
+            using (var response = await Http.PostAsync("https://music.youtube.com/youtubei/v1/next?prettyPrint=false", payload))
             {
                 response.EnsureSuccessStatusCode();
                 return await response.Content.ReadAsStringAsync();

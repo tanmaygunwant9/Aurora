@@ -83,3 +83,42 @@ body.lyric-mode #tile {
 
 .lyric-sync { display:inline-flex; align-items:center; gap:5px; }
 .lyric-sync output { min-width:38px; text-align:center; font-size:11px; color:var(--muted); font-variant-numeric:tabular-nums; }
+
+#songSuggestions { margin:0; list-style:none; padding:5px; background:#181321; border:1px solid var(--line); border-radius:10px; display:grid; gap:3px; }
+#songSuggestions button { width:100%; background:transparent; color:var(--text); text-align:left; padding:8px 10px; border:1px solid transparent; display:grid; gap:2px; overflow-wrap:anywhere; }
+#songSuggestions button:hover,#songSuggestions button.selected { background:#30243f; border-color:#a280d1; }
+#songSuggestions small { color:var(--muted); font-size:11px; font-weight:400; }
+#playlistSelect,#recommendationMode { min-width:0; max-width:100%; background:#211b2a; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:5px; font-size:11px; }
+#playlistSelect { width:100%; margin:8px 0; }
+.playlist-actions { display:flex; flex-wrap:wrap; gap:4px; }
+.playlist-actions button { font-size:11px; padding:5px 7px; }
+#playlistStatus { color:var(--muted); font-size:11px; overflow-wrap:anywhere; }
+#playlistTracks li[aria-current=true] .link-title { color:var(--accent); }
+#playlistPage button:disabled { opacity:.45; cursor:default; }
+.autoplay-card label + label { margin-top:9px; }
+
+.track-tools { display:flex; flex:none; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:5px; }
+.track-header .song { flex:1; min-width:0; }
+#quickPlaylistButton { padding:5px 8px; font-size:11px; color:var(--accent); white-space:nowrap; }
+#quickPlaylistDialog { width:min(420px,calc(100vw - 36px)); max-height:calc(100vh - 36px); overflow:auto; border:1px solid #bca0e65c; border-radius:16px; background:#181321; color:var(--text); padding:20px; box-shadow:0 20px 65px #0009; }
+#quickPlaylistDialog::backdrop { background:#07050bb3; backdrop-filter:blur(5px); }
+#quickPlaylistDialog h2 { font-size:18px; margin:0; }
+#quickPlaylistDialog .dlghead { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+#quickPlaylistDialog .dlghead button { font-size:11px; }
+#quickPlaylistSong { color:var(--muted); font-size:13px; overflow-wrap:anywhere; margin:10px 0 18px; }
+.quick-playlist-existing,#quickPlaylistCreate { display:grid; gap:7px; margin:0 0 16px; }
+#quickPlaylistDialog label { font-size:12px; font-weight:600; }
+.quick-playlist-row { display:flex; align-items:stretch; gap:7px; }
+.quick-playlist-row input,.quick-playlist-row select { flex:1; width:0; min-width:0; background:#211b2a; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:8px; }
+.quick-playlist-row button { flex:none; font-size:12px; }
+#quickPlaylistDialog button:disabled { opacity:.45; cursor:default; }
+#quickPlaylistStatus { color:var(--accent); font-size:12px; margin:0; overflow-wrap:anywhere; }
+#quickPlaylistStatus:empty { display:none; }
+
+/* Playlist navigation and panel are on the left; Queue and Lighting stay on the right. */
+.scene > header.playlist-nav { left:0; right:auto; }
+body.panel.playlist-panel .scene { grid-template-columns:clamp(190px,20vw,230px) minmax(0,1fr); }
+body.playlist-panel #library { grid-column:1; grid-row:1; }
+body.playlist-panel #deck { grid-column:2; grid-row:1; }
+body.playlist-panel #stage::after { left:0; right:auto; transform:scaleX(-1); }
+#quickPlaylistDialog #quickPlaylistClose { width:32px; height:32px; padding:0; display:grid; place-items:center; font-size:24px; line-height:1; }

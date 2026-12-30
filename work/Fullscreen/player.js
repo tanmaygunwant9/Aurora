@@ -325,11 +325,14 @@ function clearPlayer() {
   resetAutoLyrics();
 }
 function home(message = '') {
+  closeQuickPlaylist();
+  endPlaylistSession(); clearSuggestions(); radioStyle=radioQuery=null;
   ++session;
   active = false;
   clearPlayer();
   rememberCurrent();
   currentVideo=null;
+  renderPlaylists();
   refreshRelated();
   resetTrackScene();
   showPlayback(false);
@@ -366,17 +369,24 @@ function loadAPI() {
 }
 function play() {
   if (active) return;
+  if (chooseSuggestion(selectedSuggestion())) return;
+  clearSuggestions();
   const video = parseLink(input.value);
   if (video) startVideo(video, true, true);
   else searchSongs(input.value);
 }
-async function startVideo(video, remember = true, openLyrics = false, keepRelated = false) {
+async function startVideo(video, remember = true, openLyrics = false, keepRelated = false, fromPlaylist = false) {
+  closeQuickPlaylist();
+  if (!fromPlaylist) endPlaylistSession();
+  if (!keepRelated && !fromPlaylist) radioStyle=radioQuery=null;
+  clearSuggestions();
   const continuing = active;
   const token = ++session;
   cancelSongSearch();
   clearPlayer();
   if (remember) rememberCurrent();
   currentVideo = video;
+  renderPlaylists();
   resetRelated(keepRelated);
   refreshRelated();
   resetTrackScene();
@@ -434,7 +444,7 @@ async function startVideo(video, remember = true, openLyrics = false, keepRelate
         onError(e) {
           if (session !== token) return;
           if (video.fallback && [100,101,150,153].includes(e.data)) {
-            startVideo({...video.fallback, fallback:null}, false, lyricsMode);
+            startVideo({...video.fallback, fallback:null}, false, lyricsMode,true,!!playlistSession);
             return;
           }
           const messages = {100:'This video is private or unavailable.',101:'The owner has disabled playback in other apps.',150:'The owner has disabled playback in other apps.',153:'YouTube could not verify the embedded player.'};
@@ -448,7 +458,7 @@ document.querySelector('form').onsubmit = e => { e.preventDefault(); play(); };
 input.addEventListener('paste',() => setTimeout(() => { if (parseLink(input.value)) play(); },0));
 input.addEventListener('input',() => { note.textContent = ''; });
 host.addEventListener('message',e => {
-  if (e.data === 'exit' && active) { if(fullscreen)toggleView();else home(); }
+  if (e.data === 'exit' && active) { if(quickPlaylistDialog.open)closeQuickPlaylist();else if(fullscreen)toggleView();else home(); }
   else if(e.data==='lighting' && active)showSidebar(sidebar.hidden);
   else if(e.data==='toggleView' && active)toggleView();
   else if(e.data==='mediaToggle' && active) togglePlayback();

@@ -130,12 +130,15 @@ eqFile.onchange = () => {
 };
 
 function startLocalAudio(file) {
+  closeQuickPlaylist();
+  endPlaylistSession(); clearSuggestions(); radioStyle=radioQuery=null;
   const continuing = active;
   const token = ++session;
   cancelSongSearch();
   clearPlayer();
   rememberCurrent();
   currentVideo = null;
+  renderPlaylists();
   refreshRelated();
   resetTrackScene();
   active = localPlayback = lyricsMode = true;
